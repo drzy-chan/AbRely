@@ -1,4 +1,4 @@
-# AbRely v1.1.0 验证与数据覆盖
+# AbRely v1.1.1 验证与数据覆盖
 
 完整 Demo 解压后打开 **05_可信度分析.html**，或访问[在线可信度分析](https://drzy-chan.github.io/AbRely/trust.html)。03 页面可以选择具体产品和 4 种检验，按行复算主分析的联合分值。05 页面可以比较主分析、同研究扩展、方法对照和数据覆盖。扩展分析与历史对照均是在 [v1.0.1](https://github.com/drzy-chan/AbRely/tree/v1.0.1) 发布后提出的探索。
 

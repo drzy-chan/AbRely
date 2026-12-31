@@ -2,7 +2,7 @@
 from pathlib import Path
 import json, re, math, hashlib, unicodedata
 
-EXPECTED = '2877b99f9aa3055f9957be6f0a3b42a77d6f6928ac60ed199e77097ab98d65fd'
+EXPECTED = 'cd7bb2277389faa8f5d4efd3039074c78057ea1e2ebf3bb886b9fb28ba6a448d'
 VERSION = 'context-wb-20261227.1'
 KEYS = {'sample', 'location', 'log_length', 'log_mass', 'log_tpm', 'rel_tpm'}
 REASONS = {
@@ -62,7 +62,7 @@ def features(v,s):
 
 def infer(target,product,species,sample,enabled=True,manual=False):
     # Strict allowlist. Unknown products, unknown samples and species never use the neutral intercept.
-    base=dict(version=VERSION,release='1.1.0',task='D_record',split='group',primary={d:None for d in ('Y_S','Y_C1','Y_C2','Y_C3','Y_D')},
+    base=dict(version=VERSION,release='1.1.1',task='D_record',split='group',primary={d:None for d in ('Y_S','Y_C1','Y_C2','Y_C3','Y_D')},
               mode='paired_study',score=None,status='WITHHELD',model_calls=0)
     def reject(code):return dict(base,code=code,reason=REASONS[code])
     if not enabled:return reject("DISABLED")
