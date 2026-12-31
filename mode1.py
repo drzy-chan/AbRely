@@ -2,7 +2,7 @@
 from pathlib import Path
 import json, re, math, hashlib, unicodedata
 
-EXPECTED = '7ed6c5c132958fa96443487a37b2b23ea08a6613bb7dc4293eef7a8413c982f4'
+EXPECTED = '2877b99f9aa3055f9957be6f0a3b42a77d6f6928ac60ed199e77097ab98d65fd'
 VERSION = 'context-wb-20261227.1'
 KEYS = {'sample', 'location', 'log_length', 'log_mass', 'log_tpm', 'rel_tpm'}
 REASONS = {
@@ -62,7 +62,7 @@ def features(v,s):
 
 def infer(target,product,species,sample,enabled=True,manual=False):
     # Strict allowlist. Unknown products, unknown samples and species never use the neutral intercept.
-    base=dict(version=VERSION,primary={d:None for d in ('Y_S','Y_C1','Y_C2','Y_C3','Y_D')},
+    base=dict(version=VERSION,release='1.1.0',task='D_record',split='group',primary={d:None for d in ('Y_S','Y_C1','Y_C2','Y_C3','Y_D')},
               mode='paired_study',score=None,status='WITHHELD',model_calls=0)
     def reject(code):return dict(base,code=code,reason=REASONS[code])
     if not enabled:return reject("DISABLED")
@@ -75,7 +75,14 @@ def infer(target,product,species,sample,enabled=True,manual=False):
     if norm(species)not in ('HUMAN','人','HOMO SAPIENS','人源'):return reject("WRONG_SPECIES")
     s=sample_key(sample)
     if not s:return reject("UNKNOWN_SAMPLE")
-    if s not in v['tpm'] or s not in CONFIG['presence'][b]:return reject("NO_SUPPORT")
+    if s not in v['tpm'] or s not in CONFIG['presence'][b]:
+        item=reject("NO_SUPPORT")
+        why=CONFIG['refusals'].get(b,{}).get(s)
+        if why:
+            item['evidence']=why
+            item['reason']=("表 5 第 %d 行缺少靶点，无法核实该组合"%why['source_line']
+                            if why['code']=='missing_target' else "未找到符合纳入条件的记录或配套背景")
+        return item
     features_only=features(v,s)
     models=CONFIG['models'][v['fold']]
     values={lab:score(m,features_only) for lab,m in models.items()}

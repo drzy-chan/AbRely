@@ -96,7 +96,7 @@ def load(key):
 
 
 def splits(rows, mode):
-    """group 为原分组，double 额外排除样本类别，pair 只遮住靶点与样本的交叉格。"""
+    """group 为原分组，double 额外排除样本类别，pair 只遮住靶点与样本的交叉格，sample 留出一个样本类别。"""
     f = np.asarray([r['fold'] for r in rows])
     g = np.asarray([r['target'] for r in rows])
     sample = np.asarray([r['sample'] for r in rows])
@@ -107,6 +107,11 @@ def splits(rows, mode):
     elif mode == 'double':
         for fold, s in sorted(set(zip(f, sample))):
             yield (f != fold) & (sample != s), (f == fold) & (sample == s)
+    elif mode == 'sample':
+        for s in sorted(set(sample)):
+            test = sample == s
+            check(set(ab[test]) <= set(ab[~test]), '只留样本时每个产品必须在其他样本中出现')
+            yield ~test, test
     elif mode == 'pair':
         for target, s in sorted(set(zip(g, sample))):
             test = (g == target) & (sample == s)
@@ -126,7 +131,7 @@ def evaluate(key, mode):
     for train, test in splits(rows, mode):
         blocks += 1
         check(train.any() and test.any() and not (train & test).any(), '留出范围')
-        for field in ([] if mode == 'pair' else ['group','target','product','rrid'] + (['sample'] if mode == 'double' else [])):
+        for field in (['sample'] if mode == 'sample' else [] if mode == 'pair' else ['group','target','product','rrid'] + (['sample'] if mode == 'double' else [])):
             v = np.array([r[field] for r in rows])
             check(not ((set(v[train]) & set(v[test])) - {None, ''}), key+' 跨折 '+field)
         for name, cols in models.items():
@@ -161,14 +166,14 @@ def check_pairs():
 def main():
     records = {(r['product'],r['sample']):r for r in read('review')['rows'] if r['tag']=='hold'}
     for key in read('endpoints'):
-        for mode in (('group','double','pair') if key == 'D_record' else ('group',)):
+        for mode in (('group','double','pair','sample') if key == 'D_record' else ('group',)):
             rows, output, size, blocks = evaluate(key, mode)
             for name, p in output.items():
                 if mode == 'group':
                     expected = [r['pred'][name] for r in rows]
                 else:
                     column = COLUMNS.index(name)
-                    field = 'two' if mode == 'double' else 'pair'
+                    field = {'double':'two','pair':'pair','sample':'sampleOnly'}[mode]
                     expected = [records[r['product'],r['sample']][field][column] for r in rows]
                 np.testing.assert_allclose(p, expected, rtol=1e-7, atol=1e-8, err_msg=key+' '+mode+' '+name)
             print('%-12s %-7s %d 轮，%d 条，复现通过' % (key,mode,blocks,len(rows)))

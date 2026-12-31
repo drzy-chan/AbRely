@@ -1,0 +1,66 @@
+{
+  "author": "Edfors et al. Nature Communications (2018), supplementary data 1–5, 8, 9",
+  "doi": "https://doi.org/10.1038/s41467-018-06642-y",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "adaptation": "Only selected variables and aggregated attributes are used. Normalized identifiers, derived binary labels, log transforms and fold allocations by AbRely. No raw sequences or images included. Supplementary data 9 is used only to verify context for unscored rows.",
+  "supplements": {
+    "1": {
+      "source": "Edfors et al. · 2018 · CC BY 4.0",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6175901.1/41467_2018_6642_MOESM4_ESM.xlsx",
+      "sha256": "ab453f518f9026bf24bb7581ed3802da81799091e78432b19482de2af7127d27",
+      "details": "https://doi.org/10.1038/s41467-018-06642-y"
+    },
+    "2": {
+      "source": "Edfors et al. · 2018 · CC BY 4.0",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6175901.1/41467_2018_6642_MOESM5_ESM.xlsx",
+      "sha256": "14097ebbd2f737c0da89b11330ffa0de73dbeae05a457564a7474e68e4633d4f",
+      "details": "https://doi.org/10.1038/s41467-018-06642-y"
+    },
+    "3": {
+      "source": "Edfors et al. · 2018 · CC BY 4.0",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6175901.1/41467_2018_6642_MOESM6_ESM.xlsx",
+      "sha256": "1a9e72f7ffbbbcd9e10349ca2e0bf1e9522cf73b8bc8ccab54e83e5e6c3eaf36",
+      "details": "https://doi.org/10.1038/s41467-018-06642-y"
+    },
+    "4": {
+      "source": "Edfors et al. · 2018 · CC BY 4.0",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6175901.1/41467_2018_6642_MOESM7_ESM.xlsx",
+      "sha256": "c5ac49870d4b052b4609ffe15b4c7ae1d1ee644e7ddb80f2b1da22643724a6f9",
+      "details": "https://doi.org/10.1038/s41467-018-06642-y"
+    },
+    "5": {
+      "source": "Edfors et al. · 2018 · CC BY 4.0",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6175901.1/41467_2018_6642_MOESM8_ESM.xlsx",
+      "sha256": "d34f350832ad5e888b2eeda2fa709daed71e62bdc706fbd48b95dd17e3f82ea5",
+      "details": "https://doi.org/10.1038/s41467-018-06642-y"
+    },
+    "8": {
+      "source": "Edfors et al. · 2018 · CC BY 4.0",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6175901.1/41467_2018_6642_MOESM11_ESM.xlsx",
+      "sha256": "6e1e2e2e618db51fe3bd44d6e99c8fd622962c1c29e4061c6a36d79dbf4342d8",
+      "details": "https://doi.org/10.1038/s41467-018-06642-y"
+    },
+    "9": {
+      "source": "Edfors et al. · 2018 · CC BY 4.0",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6175901.1/41467_2018_6642_MOESM12_ESM.xlsx",
+      "sha256": "2d1347147edaaa26330c81b937e87485877319050c448a95a8b4da606bc509f9",
+      "details": "https://doi.org/10.1038/s41467-018-06642-y"
+    }
+  },
+  "reference": "https://github.com/drzy-chan/AbRely/tree/v1.0.1",
+  "release_sha256": {
+    "replay.py": "4c3469e517618631a12ccc11d6ff8c44a965ad23673c0e24d70d812b0706c199",
+    "review.json": "8f07ceea35eca6c6bfa59ea9ac64862867ff624fddf4968a321915094b6375b0",
+    "features.json": "dc4042906d4d1172557155f7ecd1fb73fadc0bd636682ee30bdf61e0478b7212",
+    "endpoints.json": "5302abedd12b98c7121608b920a0f0b338ee207c738fc55a0b64228f62d9f5e9",
+    "heldout.csv": "ca91108d1ad71a20b07a7197c9e8b5cf987b90b9cafa2fe1a0ec841ffed260f8"
+  },
+  "inventory": {
+    "author": "Ayoubi et al., eLife (2023). Figure 1, source data 1, version 2.",
+    "doi": "https://doi.org/10.7554/eLife.91645",
+    "url": "https://cdn.elifesciences.org/articles/91645/elife-91645-fig1-data1-v2.xlsx",
+    "sha256": "bde6036e58eb7c5edd7403591ef7b7333ddf70bbe5c2a2e09affb04f3fb60aa9",
+    "adaptation": "Metadata subset (symbol, accession, article count of antibodies and report DOI). Counts and symbol overlap derived by AbRely. No WB labels acquired or imported.",
+    "credit": "https://elifesciences.org/articles/91645/figures"
+  }
+}

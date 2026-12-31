@@ -1,0 +1,61 @@
+{
+  "reference": "expression only",
+  "post_hoc": true,
+  "seed": 20261227,
+  "extra": {
+    "n": 85,
+    "positive": 58,
+    "antibody_ids": 11,
+    "targets": 11,
+    "samples": 8,
+    "cells": 85,
+    "paired_targets": 0,
+    "pairs": 0,
+    "different": 0,
+    "different_targets": 0,
+    "same_panel_pairs": 0,
+    "same_panel_different": 0,
+    "same_panel_different_targets": 0,
+    "panel": {
+      "PRM": 85
+    }
+  },
+  "main": {
+    "n": 313,
+    "positive": 251,
+    "antibody_ids": 42,
+    "targets": 41,
+    "samples": 11,
+    "cells": 305,
+    "paired_targets": 1,
+    "pairs": 8,
+    "different": 0,
+    "different_targets": 0,
+    "same_panel_pairs": 8,
+    "same_panel_different": 0,
+    "same_panel_different_targets": 0,
+    "panel": {
+      "PRM": 159,
+      "TMT": 154
+    }
+  },
+  "wide": {
+    "n": 398,
+    "positive": 309,
+    "antibody_ids": 53,
+    "targets": 48,
+    "samples": 11,
+    "cells": 362,
+    "paired_targets": 5,
+    "pairs": 36,
+    "different": 11,
+    "different_targets": 3,
+    "same_panel_pairs": 32,
+    "same_panel_different": 9,
+    "same_panel_different_targets": 2,
+    "panel": {
+      "PRM": 244,
+      "TMT": 154
+    }
+  }
+}
